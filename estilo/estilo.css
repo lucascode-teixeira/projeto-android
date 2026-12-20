@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 /* 1. Importações externas devem vir no topo */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 /* 2. Declaração de fontes locais */
 @font-face {
@@ -12,22 +12,24 @@
 
 /* 3. Variáveis globais */
 :root {
-    --cor0: #c5ebd6;
-    --cor1: #83e1ad;
+    --cor0: #eef5f0;
+    --cor1: #d7f0e2;
     --cor2: #3ddc84;
-    --cor3: #2fa866;
-    --cor4: #1a5c37;
-    --cor5: #052c16;
+    --cor3: #176b45;
+    --cor4: #1a5c3a;
+    --cor5: #0b3025;
 
     --android-floresta: #062d24;
     --android-profundo: #0b3d2e;
     --android-verde: #3ddc84;
-    --android-menta: #cff7e4;
-    --android-branco: #f7fff9;
+    --android-menta: #d7f0e2;
+    --android-branco: #fafcfa;
+    --android-texto: #25372f;
+    --android-borda: #c6dbce;
 
-    --fonte-padrao: Arial, Helvetica, sans-serif;
+    --fonte-padrao: "Source Sans 3", Arial, sans-serif;
     --fonte-destaque: "Bebas Neue", sans-serif;
-    --fonte-interface: "Work Sans", Arial, sans-serif;
+    --fonte-interface: "Source Sans 3", Arial, sans-serif;
     --fonte-android: 'Android', cursive;
     --font1: 'Bebas Neue', cursive;
     --font2: 'Android', sans-serif;
@@ -63,7 +65,7 @@ header > h1 {
     margin-bottom: 20px;
     font-size: 3em;
     letter-spacing: 0.04em;
-    text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
+    text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
 }
 
 header p {
@@ -84,7 +86,7 @@ nav {
     gap: 8px;
     background-color: var(--android-floresta);
     padding: 12px 16px;
-    box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.555);
+    box-shadow: 0px 7px 18px rgba(6, 45, 36, 0.2);
 }
 
 nav > a {
@@ -94,7 +96,7 @@ nav > a {
     padding: 9px 18px;
     text-decoration: none;
     font-weight: bold;
-    border: 1px solid rgba(207, 247, 228, 0.3);
+    border: 1px solid rgba(215, 240, 226, 0.32);
     border-radius: 999px;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
@@ -117,12 +119,12 @@ main {
     /* Dica extra: Centraliza o conteúdo na página */
     margin: auto;
     margin-bottom: 30px;
-    background-color: rgba(255, 255, 255, 0.849);
+    background-color: var(--android-branco);
     padding: 20px;
     /* border-radius: 0px 0px 10px 10px; */
     border-bottom-right-radius: 10px;
     border-bottom-left-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.452);
+    box-shadow: 0px 8px 28px rgba(6, 45, 36, 0.12);
 }
 
 main h1 {
@@ -142,11 +144,78 @@ main h2 {
 }
 
 main p {
-    margin: 15px 0px;
-    text-align: justify;
-    text-indent: 30px;
-    line-height: 2em;
-    font-size: 1em;
+    max-width: 75ch;
+    margin: 1rem 0;
+    color: var(--android-texto);
+    font-family: var(--fonte-interface);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    text-align: left;
+    text-indent: 0;
+}
+
+main form {
+    max-width: 680px;
+}
+
+main form p {
+    margin: 0 0 18px;
+}
+
+main form label {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--android-profundo);
+    font-weight: 600;
+}
+
+main form input,
+main form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--android-borda);
+    border-radius: 8px;
+    background-color: var(--android-branco);
+    color: var(--android-texto);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+main form textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+main form input:focus-visible,
+main form textarea:focus-visible {
+    outline: 3px solid rgba(61, 220, 132, 0.3);
+    outline-offset: 2px;
+    border-color: var(--android-profundo);
+    box-shadow: 0 0 0 2px var(--android-verde);
+}
+
+main form button {
+    padding: 11px 20px;
+    margin: 10px 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--android-floresta);
+    color: var(--android-branco);
+    font: 600 1rem var(--fonte-interface);
+    cursor: pointer;
+    transition: background-color 0.1s ease, color 0.1s ease, transform 0.1s ease;
+}
+
+main form button:hover {
+    background-color: var(--android-verde);
+    color: var(--android-floresta);
+    transform: translateY(-1px);
+}
+
+main form button:focus-visible {
+    outline: 3px solid var(--android-profundo);
+    outline-offset: 3px;
 }
 
 main strong {
@@ -194,7 +263,7 @@ main a:hover {
     border: 1px solid var(--android-menta);
     border-radius: 12px;
     background-color: var(--android-branco);
-    box-shadow: 0 4px 12px rgba(6, 45, 36, 0.1);
+    box-shadow: 0 6px 18px rgba(6, 45, 36, 0.08);
 }
 
 .noticia-card h2 {
@@ -228,56 +297,103 @@ main .noticia-card a.noticia-link:hover {
     color: var(--android-floresta);
 }
 
+main picture {
+    display: block;
+    max-width: 920px;
+    margin: 1.5rem auto;
+    overflow: hidden;
+    border: 1px solid var(--android-borda);
+    border-radius: 14px;
+    background-color: var(--android-branco);
+    box-shadow: 0 8px 24px rgba(6, 45, 36, 0.12);
+}
+
 main img {
+    display: block;
     width: 100%;
+    height: auto;
 }
 
 main img.pequena {
+    box-sizing: border-box;
+    width: 100%;
     max-width: 350px;
-    display: block;
-    margin: auto;
+    margin: 1.5rem auto;
+    padding: 12px;
+    border: 1px solid var(--android-borda);
+    border-radius: 14px;
+    background-color: var(--cor1);
+    box-shadow: 0 6px 18px rgba(6, 45, 36, 0.1);
 }
 
 .video {
-    background-color: var(--cor4);
-    margin: 0px -20px 30px -20px;
-    padding: 20px;
-    padding-bottom: 56.5%;
     position: relative;
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    margin: 2rem auto;
+    overflow: hidden;
+    border: 1px solid var(--android-borda);
+    border-radius: 16px;
+    background-color: var(--android-floresta);
+    box-shadow: 0 8px 24px rgba(6, 45, 36, 0.16);
 }
 
 .video iframe {
     position: absolute;
-    top: 5%;
-    left: 5%;
-    width: 90%;
-    height: 90%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video--compact {
+    max-width: 680px;
+}
+
+.video--wide {
+    max-width: none;
+    border-radius: 12px;
 }
 
 aside {
-    background-color: var(--cor1);
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.555);
+    margin: 2rem 0;
+    padding: 20px;
+    border: 1px solid var(--android-borda);
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--android-branco), var(--cor1));
+    box-shadow: 0 8px 24px rgba(6, 45, 36, 0.1);
 }
 
 aside h3 {
-    background-color: var(--cor4);
-    color: white;
-    padding: 10px;
-    margin: -10px -10px 0px -10px;
-    border-radius: 10px 10px 0px 0px;
+    margin: -20px -20px 16px;
+    padding: 14px 18px;
+    border-radius: 16px 16px 0 0;
+    background-color: var(--android-floresta);
+    color: var(--android-branco);
+    font-family: var(--fonte-interface);
+    font-size: 1.15rem;
 }
 
 aside ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px 16px;
+    margin: 12px 0 18px;
     list-style-type: '\2714\00A0\00A0';
     list-style-position: inside;
-    columns: 2;
+}
+
+aside li {
+    padding: 8px 10px;
+    border: 1px solid rgba(198, 219, 206, 0.8);
+    border-radius: 8px;
+    background-color: rgba(215, 240, 226, 0.65);
 }
 
 footer {
     background-color: var(--cor5);
-    color: rgba(255, 255, 255, 0.918);
+    color: var(--android-branco);
     height: 40px;
     text-align: center;
     padding-top: 25px;
@@ -288,7 +404,7 @@ footer {
 
 footer a {
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.918);
+    color: var(--android-branco);
 }
 
 footer a:hover {

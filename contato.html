@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale Conosco | Curiosidades de Tecnologia</title>
+    <link rel="shortcut icon" href="favicon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="estilo/estilo.css">
+</head>
+
+<body>
+    <header>
+        <h1>Curiosidades de Tecnologia</h1>
+        <p>Tudo aquilo que você sempre quis saber sobre o mundo Tech, em um único lugar</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="noticias.html">Notícias</a>
+        <a href="curiosidades.html">Curiosidades</a>
+        <a href="contato.html" aria-current="page">Fale Conosco</a>
+    </nav>
+
+    <main>
+        <article>
+            <h1>Entre em contato</h1>
+            <p>
+                Tem uma dúvida, sugestão ou encontrou algo que gostaria de compartilhar? Use o formulário abaixo
+                para preparar sua mensagem.
+            </p>
+
+            <section aria-labelledby="formulario-titulo">
+                <h2 id="formulario-titulo">Envie sua mensagem</h2>
+                <p>
+                    Este formulário é apenas a estrutura visual da página e ainda precisa ser conectado a um serviço
+                    para enviar mensagens.
+                </p>
+
+                <form>
+                    <p>
+                        <label for="nome">Nome</label><br>
+                        <input type="text" id="nome" name="nome" autocomplete="name" required>
+                    </p>
+
+                    <p>
+                        <label for="email">E-mail</label><br>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </p>
+
+                    <p>
+                        <label for="assunto">Assunto</label><br>
+                        <input type="text" id="assunto" name="assunto" required>
+                    </p>
+
+                    <p>
+                        <label for="mensagem">Mensagem</label><br>
+                        <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
+                    </p>
+
+                    <button type="button">Enviar mensagem</button>
+                </form>
+            </section>
+
+            <section>
+                <h2>Encontre o criador do site</h2>
+                <p>
+                    Para conhecer outros projetos, visite o
+                    <a href="https://github.com/lucascode-teixeira" target="_blank"
+                        rel="noopener noreferrer">perfil do criador no GitHub</a>.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        Site criado por <a href="https://github.com/lucascode-teixeira" target="_blank"
+            rel="noopener noreferrer">Lucas Teixeira</a>.
+    </footer>
+</body>
+
+</html>
