@@ -19,8 +19,15 @@
     --cor4: #1a5c37;
     --cor5: #052c16;
 
+    --android-floresta: #062d24;
+    --android-profundo: #0b3d2e;
+    --android-verde: #3ddc84;
+    --android-menta: #cff7e4;
+    --android-branco: #f7fff9;
+
     --fonte-padrao: Arial, Helvetica, sans-serif;
     --fonte-destaque: "Bebas Neue", sans-serif;
+    --fonte-interface: "Work Sans", Arial, sans-serif;
     --fonte-android: 'Android', cursive;
     --font1: 'Bebas Neue', cursive;
     --font2: 'Android', sans-serif;
@@ -43,52 +50,65 @@ body {
 }
 
 header {
-    background: linear-gradient(to bottom, var(--cor3), var(--cor5));
+    background: linear-gradient(135deg, var(--android-profundo), var(--android-floresta));
     min-height: 150px;
     text-align: center;
 }
 
 header > h1 {
-    color: white;
+    color: var(--android-verde);
     font-family: var(--fonte-destaque);
     font-weight: normal;
     padding-top: 40px;
     margin-bottom: 20px;
     font-size: 3em;
-    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.534);
+    letter-spacing: 0.04em;
+    text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
 }
 
 header p {
-    color: white;
-    font-family: var(--fonte-padrao);
+    color: var(--android-branco);
+    font-family: var(--fonte-interface);
     font-size: 1.2em;
     max-width: 600px;
     padding-right: 10px;
     padding-left: 10px;
     padding-bottom: 45px;
     margin: auto;
-    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.534);
-
 }
 
 nav {
-    background-color: var(--cor5);
-    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--android-floresta);
+    padding: 12px 16px;
     box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.555);
 }
 
 nav > a {
-    color: var(--cor1);
-    padding: 10px;
+    color: var(--android-branco);
+    font-family: var(--fonte-interface);
+    font-size: 0.95em;
+    padding: 9px 18px;
     text-decoration: none;
     font-weight: bold;
-    transition-duration: 0.4s;
+    border: 1px solid rgba(207, 247, 228, 0.3);
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 nav > a:hover {
-    background-color: var(--cor3);
-    color: var(--cor5);
-    border-radius: 5px;
+    background-color: var(--android-verde);
+    border-color: var(--android-verde);
+    color: var(--android-floresta);
+    transform: translateY(-2px);
+}
+
+nav > a:focus-visible {
+    outline: 3px solid var(--android-menta);
+    outline-offset: 3px;
 }
 
 main {
@@ -147,6 +167,65 @@ main a:hover {
     text-decoration: underline;
     color: var(--cor3);
     transition-duration: 0.4s;
+}
+
+.pagina-noticias > h1 {
+    margin-bottom: 12px;
+}
+
+.pagina-noticias .introducao {
+    max-width: 720px;
+    margin: 0 0 24px;
+    font-family: var(--fonte-interface);
+    text-indent: 0;
+}
+
+.noticias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.noticia-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+    border: 1px solid var(--android-menta);
+    border-radius: 12px;
+    background-color: var(--android-branco);
+    box-shadow: 0 4px 12px rgba(6, 45, 36, 0.1);
+}
+
+.noticia-card h2 {
+    margin-bottom: 8px;
+    background: none;
+    color: var(--android-profundo);
+    font-size: 1.2em;
+    text-indent: 0;
+}
+
+.noticia-card p {
+    margin: 0 0 18px;
+    font-family: var(--fonte-interface);
+    line-height: 1.6;
+    text-align: left;
+    text-indent: 0;
+}
+
+main .noticia-card a.noticia-link {
+    margin-top: auto;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background-color: var(--android-floresta);
+    color: var(--android-branco);
+    font-family: var(--fonte-interface);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+main .noticia-card a.noticia-link:hover {
+    background-color: var(--android-verde);
+    color: var(--android-floresta);
 }
 
 main img {
